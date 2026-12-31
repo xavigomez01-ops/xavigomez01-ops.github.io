@@ -70,6 +70,7 @@ const B=[
 {n:"Brisbane Inn Lodge",y:1,a:"50 Visitacion Ave, Brisbane",p:[37.68389,-122.40316],o:16,c:22,t:"6505152140",id:"ChIJLyvIXiB5j4ARn8ZHiJ9KZRo",k:0,d:"Neighborhood cocktail bar. Regular Thursday close is 10 PM, so call to ask about midnight. No food menu found.",s:["Melissa's Taqueria"]},
 {n:"Artichoke Joe's Casino",y:1,a:"659 Huntington Ave, San Bruno",p:[37.62778,-122.41083],o:0,c:48,t:"6505898812",id:"ChIJ-S3N3NB5j4ARDNGZvICKXL4",k:1,d:"Card room with a sports bar and restaurant, open 24 hours. Table games only, no slots."},
 {n:"Tempest Bar & Box Kitchen",y:1,a:"431 Natoma St, San Francisco",p:[37.78115,-122.40638],o:11,c:26,t:"4155807170",id:"ChIJrRKGrYaAhYARKatnpmluuMM",k:1,d:"Dive bar with a full kitchen: burgers, wings, noodles. A customer reports the kitchen runs until midnight. Outside the 6-mile ring."},
+{n:"Winters Tavern",y:1,a:"1522 Francisco Blvd, Pacifica",p:[37.63667,-122.49041],o:12,c:24,t:"6503556162",id:"ChIJxd4hx6p7j4ARnK9cOR0AqDY",k:0,w:["https://winterstavern.com/live-music-calendar/","New Year's Eve show, 7 PM"],d:"Dive bar with live bands on Dec 31. Posted close is midnight, so call to ask how late the show runs. No kitchen; customers report you can bring food in.",s:["Taqueria Pacifica","Taqueria la Mordida"]},
 {n:"Molloy's Tavern",a:"1655 Mission Rd, South San Francisco (Colma)",p:[37.67005,-122.45110],o:10,c:26,t:"6502704853",id:"ChIJU6GfPeF7j4ARZWLKcCRDzVA",k:1,d:"Historic Irish bar, reported cash only. Food is a Mexican truck in the lot, so call to check it's there tonight."},
 {n:"Rocks Den",a:"4753 Mission St, San Francisco",p:[37.72213,-122.43645],o:16,c:25.5,t:"4157695100",id:"ChIJ00Hv_Yh-j4ARAdY6St4Oy_M",k:1,d:"Excelsior bar with Flats smash burgers, wings, lumpia and tots."},
 {n:"Recovery Room",a:"4528 Mission St, San Francisco",p:[37.72558,-122.43446],o:11,c:26,t:"4155236988",id:"ChIJAQBFvIh-j4ARUyEYIXXBBpA",k:1,d:"Excelsior bar and restaurant with burgers and wings."},
@@ -82,6 +83,8 @@ const B=[
 const F=[
 {n:"Nim-et Döner",a:"555 El Camino Real, San Bruno",p:[37.62420,-122.41390],o:14,c:24,id:"ChIJ4YgGVAB5j4ARPG88T3UzOOU",d:"Turkish food truck near Newell's"},
 {n:"Seniore's Pizza",a:"730 Kains Ave, San Bruno",p:[37.62721,-122.41639],o:11,c:25,id:"ChIJS4znd8R5j4ARy2N4H4STAk8",d:"Pizza, wings and sandwiches near Newell's"},
+{n:"Taqueria Pacifica",a:"1710 Francisco Blvd, Pacifica",p:[37.63579,-122.49037],o:10,c:20,id:"ChIJ3cskNVV6j4ARNigSkyy5Pik",d:"Tacos and burritos on the same street as Winters Tavern"},
+{n:"Taqueria la Mordida",a:"535 Oceana Blvd, Pacifica",p:[37.64877,-122.49041],o:8,c:23,id:"ChIJSyErFad7j4ARJfYLqp4Afdg",d:"Later-closing Mexican food, a short drive from Winters Tavern"},
 {n:"Melissa's Taqueria",a:"160 Visitacion Ave, Brisbane",p:[37.68335,-122.40336],o:9,c:21,id:"ChIJtyxFRSB5j4ARcOGHN4fML0g",d:"Mexican food, steps from Brisbane Inn"}];
 const $=s=>document.querySelector(s),q=encodeURIComponent;
 const mi=(a,b)=>L.latLng(a).distanceTo(b)/1609.344;
@@ -121,7 +124,7 @@ function draw(){
  B.forEach(b=>v.includes(b)?b.m.addTo(map):b.m.remove());
  $('#list').innerHTML=v.map(b=>{const s=status(b);const d=me?mi(me,b.p).toFixed(1)+' mi from you':mi(HOME,b.p).toFixed(1)+' mi from downtown South San Francisco';
  const st=(b.s||[]).map(n=>{const f=F.find(f=>f.n===n);return`<a href="${g(f)}" target="_blank" rel="noopener">${n}</a> (${mi(b.p,f.p).toFixed(1)} mi, until ${clock(f.c)})`}).join(' or ');
- return`<li class="c${sel===b?' sel':''}" data-i="${b.i}"><h2><button data-go="${b.i}"><span class="n" style="background:${color(b)}">${b.i}</span>${b.n}</button></h2><p class="st ${s[0]}">${s[1]}</p><p>${b.d}</p>${st?`<p>Eat nearby: ${st}</p>`:''}<p class="dim">${b.a} · ${d}</p>${links(b)}</li>`}).join('');
+ return`<li class="c${sel===b?' sel':''}" data-i="${b.i}"><h2><button data-go="${b.i}"><span class="n" style="background:${color(b)}">${b.i}</span>${b.n}</button></h2><p class="st ${s[0]}">${s[1]}</p><p>${b.d}</p>${b.w?`<p><a href="${b.w[0]}" target="_blank" rel="noopener">${b.w[1]}</a></p>`:''}${st?`<p>Eat nearby: ${st}</p>`:''}<p class="dim">${b.a} · ${d}</p>${links(b)}</li>`}).join('');
  labels();
  $('#now').textContent=over()?"These hours were for Dec 31, 2026. Check each listing before you go.":'Status as of '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles'})+', from posted hours for the night of Dec 31.';
 }
